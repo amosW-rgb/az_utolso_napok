@@ -1,131 +1,250 @@
+
 <!DOCTYPE html>
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AZ UTOLSÓ NAPOK – Kórházgenerátor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZ UTOLSÓ NAPOK</title>
 <style>
-:root{color-scheme:dark;--bg:#101417;--panel:#1a2227;--panel2:#222d33;--line:#35434a;--text:#edf2f2;--muted:#a9b7bb;--accent:#b8d7ce;--accent2:#d5e7df;--danger:#d58c83}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#26343a 0,#101417 55%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}
-main{max-width:1100px;margin:auto;padding:32px 18px 60px}.eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-size:.75rem;font-weight:700}
-header{margin-bottom:26px}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.04;margin:10px 0}header p{color:var(--muted);max-width:700px;line-height:1.6}
-.panel{background:linear-gradient(145deg,#1d272c,#171e22);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 12px 35px #0003}
-.panel h2{font-size:1.2rem;margin:0 0 14px}.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
-.rule{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px}.rule strong{display:block;font-size:1.45rem;color:var(--accent2)}.rule span{color:var(--muted);font-size:.9rem}
-.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
-button{border:0;border-radius:11px;padding:13px 18px;font-weight:750;font-size:.95rem;cursor:pointer;background:var(--accent2);color:#14201f}
-button:hover{filter:brightness(1.08);transform:translateY(-1px)}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.status{color:var(--muted);font-size:.9rem}
-.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px;margin:15px 0}
-.stat{background:#12191d;border:1px solid var(--line);padding:12px;border-radius:12px;text-align:center}.stat b{font-size:1.7rem;display:block;color:var(--accent2)}.stat small{color:var(--muted)}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:center;padding:12px 10px;border-bottom:1px solid var(--line)}th{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#ffffff08}td:first-child{font-weight:650}.total{font-weight:800;color:var(--accent2)}
-.note{color:var(--muted);font-size:.88rem;line-height:1.55}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
-footer{text-align:center;color:#829196;font-size:.8rem;margin-top:28px}
-@media(max-width:600px){main{padding:24px 12px 40px}.panel{padding:16px}button{width:100%}.actions{align-items:stretch}}
+*{box-sizing:border-box}
+body{margin:0;background:#101216;color:#eee;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;background:linear-gradient(130deg,#300d12,#151923);border-bottom:2px solid #b83232}
+header h1{font-size:clamp(28px,5vw,48px);letter-spacing:4px;margin:0}
+header p{color:#aaa}
+nav{display:flex;justify-content:center;gap:12px;padding:20px;background:#171b22;position:sticky;top:0;z-index:5}
+button{cursor:pointer;background:#292f39;color:white;border:1px solid #48505c;border-radius:6px;padding:12px 20px;font-size:15px}
+button:hover,button.active{background:#a82e35;border-color:#a82e35}
+main{max-width:1100px;margin:auto;padding:25px}
+.section{display:none}
+.section.active{display:block}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.subsection{display:none}
+.subsection.active{display:block}
+.card{background:#1b2028;border:1px solid #343c48;border-radius:10px;padding:22px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.info{background:#11161e;padding:16px;border-left:3px solid #b83232;border-radius:6px}
+h2,h3{color:#e15b5b}
+p,li{line-height:1.6}
+.muted{color:#aaa}
+.tag{color:#ffc0c0;font-size:12px}
+.notice{background:#29251b;border:1px solid #77613a;padding:14px;border-radius:7px;color:#e9d8ae}
+footer{text-align:center;padding:30px;color:#777;border-top:1px solid #333;margin-top:35px}
 </style>
 </head>
 <body>
-<main>
+
 <header>
-  <div class="eyebrow">Túlélőhorror társasjáték</div>
-  <h1>AZ UTOLSÓ NAPOK</h1>
-  <p>Ravenwood Kórház – véletlenszerű zombielosztó. Minden generálás új elosztást készít, miközben betartja a rögzített darabszámokat és a helyiségek szabályait.</p>
+<h1>AZ UTOLSÓ NAPOK</h1>
+<p>TÚLÉLÉS • REMÉNY • ISMERETLEN VESZÉLY</p>
 </header>
 
-<section class="panel">
-  <h2>Rögzített zombikészlet</h2>
-  <div class="rules">
-    <div class="rule"><strong>1–10</strong><span>Futó</span></div>
-    <div class="rule"><strong>1–3</strong><span>Brutál</span></div>
-    <div class="rule"><strong>1–3</strong><span>Vadász</span></div>
-    <div class="rule"><strong>1</strong><span>Őrszem</span></div>
-    <div class="rule"><strong>1</strong><span>Mutáns</span></div>
-  </div>
-  <div class="actions">
-    <button id="generate">Új zombielosztás generálása</button>
-    <button class="secondary" id="print">Nyomtatás</button>
-    <span class="status" id="status" aria-live="polite">Még nincs generált meccs.</span>
-  </div>
+<nav>
+<button class="active" onclick="openMain('characters',this)">KARAKTEREK</button>
+<button onclick="openMain('hospital',this)">KÓRHÁZ</button>
+</nav>
+
+<main>
+
+<!-- KARAKTEREK -->
+<section id="characters" class="section active">
+<h2>Karakteradatbázis</h2>
+<p class="muted">Válaszd ki, melyik túlélőt szeretnéd megismerni!</p>
+
+<div class="subnav">
+<button class="active" onclick="openSub('characters','alex',this)">Alex</button>
+<button onclick="openSub('characters','doctor',this)">Orvos</button>
+<button onclick="openSub('characters','mechanic',this)">Szerelő</button>
+<button onclick="openSub('characters','survivor',this)">Túlélő</button>
+<button onclick="openSub('characters','carrier',this)">Cipelő</button>
+</div>
+
+<div id="alex" class="subsection active">
+<div class="card">
+<h2>Alex – Felderítő</h2>
+<p>A felderítő feladata a környezet átvizsgálása, az elrejtett nyomok megtalálása és az útvonalak felderítése.</p>
+<div class="grid">
+<div class="info"><h3>Szerep</h3><p>Felderítés és nyomkeresés.</p></div>
+<div class="info"><h3>Képesség</h3><p>Javaslat: küldetésenként egyszer felfedhet egy rejtett nyomot.</p><span class="tag">JAVASOLT</span></div>
+<div class="info"><h3>Kezdőfelszerelés</h3><p>Térkép és zseblámpa.</p></div>
+</div>
+</div>
+</div>
+
+<div id="doctor" class="subsection">
+<div class="card">
+<h2>Orvos</h2>
+<p>Az orvos a csapat egészségére figyel, és segít a sérült játékosok gyógyításában.</p>
+<div class="grid">
+<div class="info"><h3>Szerep</h3><p>Gyógyítás és elsősegély.</p></div>
+<div class="info"><h3>Elsősegélycsomag</h3><p>5 HP-t állít vissza.</p><span class="tag">ELFOGADOTT SZABÁLY</span></div>
+<div class="info"><h3>Tárhely</h3><p>Az elsősegélycsomag 1 tárhelyet foglal.</p><span class="tag">ELFOGADOTT SZABÁLY</span></div>
+</div>
+</div>
+</div>
+
+<div id="mechanic" class="subsection">
+<div class="card">
+<h2>Szerelő</h2>
+<p>A szerelő ért a gépekhez, műszaki berendezésekhez és a meghibásodott szerkezetekhez.</p>
+<div class="grid">
+<div class="info"><h3>Szerep</h3><p>Műszaki feladatok és javítások.</p></div>
+<div class="info"><h3>Képesség</h3><p>A műszaki zárak és berendezések kezelésének szabályai kidolgozás alatt.</p></div>
+<div class="info"><h3>Felszerelés</h3><p>Szerszámkészlet – részletek kidolgozás alatt.</p></div>
+</div>
+</div>
+</div>
+
+<div id="survivor" class="subsection">
+<div class="card">
+<h2>Túlélő</h2>
+<p>A túlélő jól alkalmazkodik a veszélyes helyzetekhez, és segíti a csapatot az élelem és víz felkutatásában.</p>
+<div class="grid">
+<div class="info"><h3>Szerep</h3><p>Alkalmazkodás és túlélés.</p></div>
+<div class="info"><h3>Képesség</h3><p>Javaslat: küldetésenként egyszer újradobhat egy sikertelen ügyességpróbát.</p><span class="tag">JAVASOLT</span></div>
+<div class="info"><h3>Felszerelés</h3><p>Élelem és víz – pontos mennyiség kidolgozás alatt.</p></div>
+</div>
+</div>
+</div>
+
+<div id="carrier" class="subsection">
+<div class="card">
+<h2>Cipelő</h2>
+<p>A cipelő feladata a csapat felszereléseinek és a megtalált tárgyaknak a szállítása.</p>
+<div class="grid">
+<div class="info"><h3>Szerep</h3><p>Felszerelések és készletek szállítása.</p></div>
+<div class="info"><h3>Képesség</h3><p>Javaslat: a többi karakterhez képest több tárgyat tud magával vinni.</p><span class="tag">JAVASOLT</span></div>
+<div class="info"><h3>Korlátozás</h3><p>A fáradtság és a pihenés szabályai rá is vonatkoznak.</p></div>
+</div>
+</div>
+</div>
+
+<div class="notice">A még nem véglegesített karakterértékek és képességek javaslatként szerepelnek.</div>
 </section>
 
-<section class="panel">
-  <h2>Az aktuális meccs összesítése</h2>
-  <div id="summary" class="empty">Kattints az „Új zombielosztás generálása” gombra!</div>
-</section>
+<!-- KÓRHÁZ -->
+<section id="hospital" class="section">
+<h2>Ravenwood Kórház</h2>
+<p class="muted">A játék negyedik pályája. A kórház háromszintes, az emeletek között a játékosok a lépcsőn közlekednek, mert a lift meghibásodott.</p>
 
-<section class="panel">
-  <h2>Zombik elosztása helyiségenként</h2>
-  <div id="result" class="empty">A generált elosztás itt fog megjelenni.</div>
-</section>
+<div class="subnav">
+<button class="active" onclick="openSub('hospital','overview',this)">Áttekintés</button>
+<button onclick="openSub('hospital','rooms',this)">Helyiségek</button>
+<button onclick="openSub('hospital','puzzles',this)">Rejtvények</button>
+<button onclick="openSub('hospital','documents',this)">Dokumentumok</button>
+<button onclick="openSub('hospital','enemies',this)">Ellenfelek</button>
+</div>
 
-<section class="panel">
-  <h2>Elhelyezési szabályok</h2>
-  <ul class="note">
-    <li>Az Őrszem mindig az Irattárban kezd.</li>
-    <li>A Mutáns mindig a Kutatórészlegben kezd.</li>
-    <li>A többi zombi a számára kijelölt helyiségek között oszlik el.</li>
-    <li>Minden zombi pontosan egyszer szerepel az elosztásban.</li>
-    <li>A Futók, Brutálok és Vadászok száma minden generálásnál véletlenszerű, a megadott minimumok és maximumok között.</li>
-  </ul>
-  <p class="note">Megjegyzés: ez a változat az Őrszemet és a Mutánst rögzített helyen tartja. A többi zombi elosztása véletlenszerű.</p>
+<div id="overview" class="subsection active">
+<div class="card">
+<h2>A kórház története</h2>
+<p>A Ravenwood Kórházban jelentkeztek az első különös esetek. A dolgozók eleinte nem tudták, mi okozza a betegeken megfigyelhető változásokat.</p>
+<p>A recepción található feljegyzésekből fokozatosan kiderül, hogy a kórházban valami nagyon nincs rendben.</p>
+<div class="grid">
+<div class="info"><h3>Épület</h3><p>Három szint.</p></div>
+<div class="info"><h3>Közlekedés</h3><p>A lift nem működik. A lépcsőt kell használni.</p></div>
+<div class="info"><h3>Különleges cél</h3><p>Az ellenszer megtalálása.</p></div>
+</div>
+</div>
+</div>
+
+<div id="rooms" class="subsection">
+<div class="card">
+<h2>A kórház helyiségei</h2>
+<div class="grid">
+<div class="info"><h3>Recepció</h3><p>Az első dokumentumok és a kórház kezdeti eseményeiről szóló információk.</p></div>
+<div class="info"><h3>Sürgősségi osztály</h3><p>A betegek első ellátásának helyszíne.</p></div>
+<div class="info"><h3>Kórtermek</h3><p>A betegek szobái.</p></div>
+<div class="info"><h3>Gyógyszertár</h3><p>Zárt helyiség, külön rejtvénnyel.</p></div>
+<div class="info"><h3>Laboratórium</h3><p>Itt jelentették az első rendellenességet.</p></div>
+<div class="info"><h3>Műtő</h3><p>A kórház egyik veszélyes területe.</p></div>
+<div class="info"><h3>Irattár</h3><p>Fontos dokumentumok és az Őrszem.</p></div>
+<div class="info"><h3>Kutatórészleg</h3><p>A különös esetek vizsgálatának helyszíne.</p></div>
+<div class="info"><h3>Alagsor</h3><p>A Mutáns és a kutatórészleg veszélyes területe.</p></div>
+<div class="info"><h3>Ellenszertároló</h3><p>A történet egyik legfontosabb célpontja.</p></div>
+</div>
+</div>
+</div>
+
+<div id="puzzles" class="subsection">
+<div class="card">
+<h2>Rejtvények és kódok</h2>
+<div class="grid">
+<div class="info">
+<h3>Főbejárat</h3>
+<p>Október 14-i események időrendi sorrendbe állítása.</p>
+<p><strong>Kód: DBCA</strong></p>
+</div>
+<div class="info">
+<h3>Gyógyszertár</h3>
+<p>A helyiség kódja.</p>
+<p><strong>Kód: 3787</strong></p>
+</div>
+<div class="info">
+<h3>Irattár</h3>
+<p>Az irattár zárjának kódja.</p>
+<p><strong>Kód: 3591</strong></p>
+</div>
+</div>
+<p class="muted">A további alagsori és kutatórészlegi kódok kidolgozás alatt állnak.</p>
+</div>
+</div>
+
+<div id="documents" class="subsection">
+<div class="card">
+<h2>Kórházi dokumentumok</h2>
+<p>A kórházban összesen 8 dokumentum található. Ezekből a játékosok fokozatosan rakhatják össze az eseményeket.</p>
+<div class="info">
+<h3>Recepciós feljegyzések</h3>
+<p>A dolgozók még nem tudják, mi okozza a fertőzést. A dokumentumok az első furcsa esetekről és a kórházi eseményekről szólnak.</p>
+</div>
+<div class="info">
+<h3>Október 14-i események</h3>
+<p>D – 18:00: A laboratórium jelenti az első rendellenességet.</p>
+<p>B – 19:00: Megjelenik az első beteg az alagsori kutatórészlegen.</p>
+<p>A további események a játékosok által megtalált feljegyzésekből ismerhetők meg.</p>
+</div>
+</div>
+</div>
+
+<div id="enemies" class="subsection">
+<div class="card">
+<h2>Az ellenfelek elhelyezkedése</h2>
+<p class="muted">A kórház rögzített forgatókönyvének ellenfelei.</p>
+<div class="grid">
+<div class="info"><h3>Recepció</h3><p>2 futó</p></div>
+<div class="info"><h3>Sürgősségi osztály</h3><p>2 futó és 1 brutál</p></div>
+<div class="info"><h3>Kórtermek</h3><p>2 futó és 1 vadász</p></div>
+<div class="info"><h3>Gyógyszertár</h3><p>1 futó</p></div>
+<div class="info"><h3>Laboratórium</h3><p>1 brutál és 1 vadász</p></div>
+<div class="info"><h3>Műtő</h3><p>2 futó</p></div>
+<div class="info"><h3>Irattár</h3><p>1 Őrszem</p></div>
+<div class="info"><h3>Alagsor</h3><p>1 Mutáns</p></div>
+</div>
+<div class="notice">
+Az Alfa különleges főellenfél. Hagyományos fegyverekkel nem győzhető le; kizárólag az ellenszerrel lehet legyőzni.
+</div>
+</div>
+</div>
+
 </section>
-<footer>AZ UTOLSÓ NAPOK • Ravenwood Kórházgenerátor</footer>
 </main>
+
+<footer>AZ UTOLSÓ NAPOK • TÚLÉLŐK ADATBÁZISA</footer>
+
 <script>
-const rooms = [
-  {name:"Recepció", types:["Futó","Brutál"]},
-  {name:"Sürgősségi", types:["Futó","Brutál","Vadász"]},
-  {name:"Kórtermek", types:["Futó","Vadász"]},
-  {name:"Gyógyszertár", types:["Futó"]},
-  {name:"Laboratórium", types:["Brutál","Vadász"]},
-  {name:"Műtő", types:["Futó","Brutál"]},
-  {name:"Irattár", types:["Őrszem"]},
-  {name:"Kutatórészleg", types:["Mutáns"]},
-  {name:"Lezárt kutatószobák", types:["Futó","Brutál","Vadász"]},
-  {name:"Ellenszertároló", types:["Futó","Vadász"]}
-];
-const types = [
-  {name:"Futó",min:1,max:10},
-  {name:"Brutál",min:1,max:3},
-  {name:"Vadász",min:1,max:3},
-  {name:"Őrszem",min:1,max:1},
-  {name:"Mutáns",min:1,max:1}
-];
-let gameNumber=0;
-function randomInt(min,max){return Math.floor(Math.random()*(max-min+1))+min}
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=randomInt(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
-function generate(){
-  const totals=types.map(t=>randomInt(t.min,t.max));
-  const allocation=rooms.map(()=>Object.fromEntries(types.map(t=>[t.name,0])));
-  types.forEach((type,index)=>{
-    const total=totals[index];
-    const eligible=rooms.map((room,i)=>room.types.includes(type.name)?i:-1).filter(i=>i>=0);
-    for(let n=0;n<total;n++){
-      const roomIndex=eligible[randomInt(0,eligible.length-1)];
-      allocation[roomIndex][type.name]++;
-    }
-  });
-  gameNumber++;
-  render(totals,allocation);
+function openMain(id,button){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
 }
-function render(totals,allocation){
-  const totalAll=totals.reduce((a,b)=>a+b,0);
-  document.getElementById("status").textContent=`Elkészült a ${gameNumber}. meccs elosztása • ${totalAll} zombi`;
-  document.getElementById("summary").className="";
-  document.getElementById("summary").innerHTML='<div class="summary">'+types.map((t,i)=>`<div class="stat"><b>${totals[i]}</b><small>${t.name}</small></div>`).join('')+`<div class="stat"><b>${totalAll}</b><small>Összesen</small></div></div>`;
-  let html='<div class="table-wrap"><table><thead><tr><th>Helyiség</th>'+types.map(t=>`<th>${t.name}</th>`).join('')+'<th>Összesen</th></tr></thead><tbody>';
-  const colTotals=types.map(t=>0);
-  allocation.forEach((row,i)=>{
-    const vals=types.map((t,j)=>{colTotals[j]+=row[t.name];return row[t.name]});
-    const sum=vals.reduce((a,b)=>a+b,0);
-    html+=`<tr><td>${rooms[i].name}</td>${vals.map(v=>`<td>${v||"–"}</td>`).join('')}<td class="total">${sum||"–"}</td></tr>`;
-  });
-  html+=`<tr class="total"><td>Összesen</td>${colTotals.map(v=>`<td>${v}</td>`).join('')}<td>${totalAll}</td></tr></tbody></table></div>`;
-  document.getElementById("result").className="";
-  document.getElementById("result").innerHTML=html;
+function openSub(section,id,button){
+ const parent=document.getElementById(section);
+ parent.querySelectorAll('.subsection').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ parent.querySelectorAll('.subnav button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
 }
-document.getElementById("generate").addEventListener("click",generate);
-document.getElementById("print").addEventListener("click",()=>window.print());
 </script>
 </body>
 </html>
