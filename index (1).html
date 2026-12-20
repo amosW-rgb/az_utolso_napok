@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZ UTOLSÓ NAPOK – Kórházgenerátor</title>
+<style>
+:root{color-scheme:dark;--bg:#101417;--panel:#1a2227;--panel2:#222d33;--line:#35434a;--text:#edf2f2;--muted:#a9b7bb;--accent:#b8d7ce;--accent2:#d5e7df;--danger:#d58c83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#26343a 0,#101417 55%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}
+main{max-width:1100px;margin:auto;padding:32px 18px 60px}.eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-size:.75rem;font-weight:700}
+header{margin-bottom:26px}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.04;margin:10px 0}header p{color:var(--muted);max-width:700px;line-height:1.6}
+.panel{background:linear-gradient(145deg,#1d272c,#171e22);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 12px 35px #0003}
+.panel h2{font-size:1.2rem;margin:0 0 14px}.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.rule{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px}.rule strong{display:block;font-size:1.45rem;color:var(--accent2)}.rule span{color:var(--muted);font-size:.9rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+button{border:0;border-radius:11px;padding:13px 18px;font-weight:750;font-size:.95rem;cursor:pointer;background:var(--accent2);color:#14201f}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.status{color:var(--muted);font-size:.9rem}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px;margin:15px 0}
+.stat{background:#12191d;border:1px solid var(--line);padding:12px;border-radius:12px;text-align:center}.stat b{font-size:1.7rem;display:block;color:var(--accent2)}.stat small{color:var(--muted)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:center;padding:12px 10px;border-bottom:1px solid var(--line)}th{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#ffffff08}td:first-child{font-weight:650}.total{font-weight:800;color:var(--accent2)}
+.note{color:var(--muted);font-size:.88rem;line-height:1.55}.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{text-align:center;color:#829196;font-size:.8rem;margin-top:28px}
+@media(max-width:600px){main{padding:24px 12px 40px}.panel{padding:16px}button{width:100%}.actions{align-items:stretch}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">Túlélőhorror társasjáték</div>
+  <h1>AZ UTOLSÓ NAPOK</h1>
+  <p>Ravenwood Kórház – véletlenszerű zombielosztó. Minden generálás új elosztást készít, miközben betartja a rögzített darabszámokat és a helyiségek szabályait.</p>
+</header>
+
+<section class="panel">
+  <h2>Rögzített zombikészlet</h2>
+  <div class="rules">
+    <div class="rule"><strong>1–10</strong><span>Futó</span></div>
+    <div class="rule"><strong>1–3</strong><span>Brutál</span></div>
+    <div class="rule"><strong>1–3</strong><span>Vadász</span></div>
+    <div class="rule"><strong>1</strong><span>Őrszem</span></div>
+    <div class="rule"><strong>1</strong><span>Mutáns</span></div>
+  </div>
+  <div class="actions">
+    <button id="generate">Új zombielosztás generálása</button>
+    <button class="secondary" id="print">Nyomtatás</button>
+    <span class="status" id="status" aria-live="polite">Még nincs generált meccs.</span>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Az aktuális meccs összesítése</h2>
+  <div id="summary" class="empty">Kattints az „Új zombielosztás generálása” gombra!</div>
+</section>
+
+<section class="panel">
+  <h2>Zombik elosztása helyiségenként</h2>
+  <div id="result" class="empty">A generált elosztás itt fog megjelenni.</div>
+</section>
+
+<section class="panel">
+  <h2>Elhelyezési szabályok</h2>
+  <ul class="note">
+    <li>Az Őrszem mindig az Irattárban kezd.</li>
+    <li>A Mutáns mindig a Kutatórészlegben kezd.</li>
+    <li>A többi zombi a számára kijelölt helyiségek között oszlik el.</li>
+    <li>Minden zombi pontosan egyszer szerepel az elosztásban.</li>
+    <li>A Futók, Brutálok és Vadászok száma minden generálásnál véletlenszerű, a megadott minimumok és maximumok között.</li>
+  </ul>
+  <p class="note">Megjegyzés: ez a változat az Őrszemet és a Mutánst rögzített helyen tartja. A többi zombi elosztása véletlenszerű.</p>
+</section>
+<footer>AZ UTOLSÓ NAPOK • Ravenwood Kórházgenerátor</footer>
+</main>
+<script>
+const rooms = [
+  {name:"Recepció", types:["Futó","Brutál"]},
+  {name:"Sürgősségi", types:["Futó","Brutál","Vadász"]},
+  {name:"Kórtermek", types:["Futó","Vadász"]},
+  {name:"Gyógyszertár", types:["Futó"]},
+  {name:"Laboratórium", types:["Brutál","Vadász"]},
+  {name:"Műtő", types:["Futó","Brutál"]},
+  {name:"Irattár", types:["Őrszem"]},
+  {name:"Kutatórészleg", types:["Mutáns"]},
+  {name:"Lezárt kutatószobák", types:["Futó","Brutál","Vadász"]},
+  {name:"Ellenszertároló", types:["Futó","Vadász"]}
+];
+const types = [
+  {name:"Futó",min:1,max:10},
+  {name:"Brutál",min:1,max:3},
+  {name:"Vadász",min:1,max:3},
+  {name:"Őrszem",min:1,max:1},
+  {name:"Mutáns",min:1,max:1}
+];
+let gameNumber=0;
+function randomInt(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=randomInt(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+function generate(){
+  const totals=types.map(t=>randomInt(t.min,t.max));
+  const allocation=rooms.map(()=>Object.fromEntries(types.map(t=>[t.name,0])));
+  types.forEach((type,index)=>{
+    const total=totals[index];
+    const eligible=rooms.map((room,i)=>room.types.includes(type.name)?i:-1).filter(i=>i>=0);
+    for(let n=0;n<total;n++){
+      const roomIndex=eligible[randomInt(0,eligible.length-1)];
+      allocation[roomIndex][type.name]++;
+    }
+  });
+  gameNumber++;
+  render(totals,allocation);
+}
+function render(totals,allocation){
+  const totalAll=totals.reduce((a,b)=>a+b,0);
+  document.getElementById("status").textContent=`Elkészült a ${gameNumber}. meccs elosztása • ${totalAll} zombi`;
+  document.getElementById("summary").className="";
+  document.getElementById("summary").innerHTML='<div class="summary">'+types.map((t,i)=>`<div class="stat"><b>${totals[i]}</b><small>${t.name}</small></div>`).join('')+`<div class="stat"><b>${totalAll}</b><small>Összesen</small></div></div>`;
+  let html='<div class="table-wrap"><table><thead><tr><th>Helyiség</th>'+types.map(t=>`<th>${t.name}</th>`).join('')+'<th>Összesen</th></tr></thead><tbody>';
+  const colTotals=types.map(t=>0);
+  allocation.forEach((row,i)=>{
+    const vals=types.map((t,j)=>{colTotals[j]+=row[t.name];return row[t.name]});
+    const sum=vals.reduce((a,b)=>a+b,0);
+    html+=`<tr><td>${rooms[i].name}</td>${vals.map(v=>`<td>${v||"–"}</td>`).join('')}<td class="total">${sum||"–"}</td></tr>`;
+  });
+  html+=`<tr class="total"><td>Összesen</td>${colTotals.map(v=>`<td>${v}</td>`).join('')}<td>${totalAll}</td></tr></tbody></table></div>`;
+  document.getElementById("result").className="";
+  document.getElementById("result").innerHTML=html;
+}
+document.getElementById("generate").addEventListener("click",generate);
+document.getElementById("print").addEventListener("click",()=>window.print());
+</script>
+</body>
+</html>
