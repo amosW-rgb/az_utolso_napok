@@ -3,32 +3,40 @@
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AZ UTOLSÓ NAPOK</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101216;color:#eee;font-family:Arial,sans-serif}
-header{text-align:center;padding:35px 15px;background:linear-gradient(130deg,#300d12,#151923);border-bottom:2px solid #b83232}
+header{text-align:center;padding:38px 15px;background:linear-gradient(130deg,#310d12,#151923);border-bottom:2px solid #b83232}
 header h1{font-size:clamp(28px,5vw,48px);letter-spacing:4px;margin:0}
-header p{color:#aaa}
-nav{display:flex;justify-content:center;gap:12px;padding:20px;background:#171b22;position:sticky;top:0;z-index:5}
-button{cursor:pointer;background:#292f39;color:white;border:1px solid #48505c;border-radius:6px;padding:12px 20px;font-size:15px}
-button:hover,button.active{background:#a82e35;border-color:#a82e35}
-main{max-width:1100px;margin:auto;padding:25px}
-.section{display:none}
-.section.active{display:block}
-.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-.subsection{display:none}
-.subsection.active{display:block}
-.card{background:#1b2028;border:1px solid #343c48;border-radius:10px;padding:22px;margin:15px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.info{background:#11161e;padding:16px;border-left:3px solid #b83232;border-radius:6px}
-h2,h3{color:#e15b5b}
+header p{color:#aaa;letter-spacing:2px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:15px;background:#191d25;position:sticky;top:0;z-index:10;border-bottom:1px solid #393d45}
+button{background:#282e38;color:white;border:1px solid #454d59;padding:12px 17px;border-radius:6px;cursor:pointer;font-size:14px}
+button:hover,button.active{background:#a82e35;border-color:#e14b54}
+main{max-width:1150px;margin:auto;padding:25px}
+.tab{display:none}
+.tab.active{display:block}
+h2{color:#e15b5b;border-bottom:1px solid #493036;padding-bottom:10px}
+h3{color:#e4a0a0}
 p,li{line-height:1.6}
-.muted{color:#aaa}
-.tag{color:#ffc0c0;font-size:12px}
-.notice{background:#29251b;border:1px solid #77613a;padding:14px;border-radius:7px;color:#e9d8ae}
-footer{text-align:center;padding:30px;color:#777;border-top:1px solid #333;margin-top:35px}
+.muted{color:#aab0ba}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#1b2028;border:1px solid #353d49;padding:19px;border-radius:9px;margin:13px 0}
+.card p{color:#d0d2d7}
+.info{background:#11161e;border-left:3px solid #b83232;padding:15px;border-radius:5px}
+.tag{display:inline-block;background:#42252a;color:#ffb6b6;padding:5px 9px;border-radius:4px;font-size:11px;margin:4px}
+.confirmed{border-left-color:#3e936b}
+.warning{background:#29251b;border:1px solid #77613a;padding:15px;border-radius:7px;color:#e9d8ae;margin:15px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+td,th{padding:11px;text-align:left;border-bottom:1px solid #383d47}
+th{background:#292e38;color:#efaaaa}
+footer{text-align:center;padding:30px;color:#777;border-top:1px solid #343943;margin-top:35px}
+.hero{background:linear-gradient(120deg,#281418,#191d25);padding:25px;border:1px solid #693239;border-radius:10px}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.sub{display:none}
+.sub.active{display:block}
+@media(max-width:600px){main{padding:13px}nav button{padding:10px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -39,210 +47,257 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #333;margi
 </header>
 
 <nav>
-<button class="active" onclick="openMain('characters',this)">KARAKTEREK</button>
-<button onclick="openMain('hospital',this)">KÓRHÁZ</button>
+<button class="active" onclick="showTab('overview',this)">Áttekintés</button>
+<button onclick="showTab('story',this)">Történet</button>
+<button onclick="showTab('characters',this)">Karakterek</button>
+<button onclick="showTab('items',this)">Tárgyak</button>
+<button onclick="showTab('gameplay',this)">Játékmenet</button>
+<button onclick="showTab('enemies',this)">Ellenfelek</button>
+<button onclick="showTab('maps',this)">Pályák</button>
+<button onclick="showTab('hospital',this)">Kórház</button>
+<button onclick="showTab('puzzles',this)">Rejtvények</button>
+<button onclick="showTab('antidote',this)">Ellenszer</button>
 </nav>
 
 <main>
 
+<!-- ÁTTEKINTÉS -->
+<section id="overview" class="tab active">
+<div class="hero">
+<h2>Üdvözöl az AZ UTOLSÓ NAPOK világában!</h2>
+<p>Egy nehéz, kooperatív túlélő-horror társasjáték, ahol minden döntés számít.</p>
+</div>
+<h2>A játék alapadatai</h2>
+<div class="grid">
+<div class="info"><h3>Műfaj</h3><p>Túlélő-horror</p></div>
+<div class="info"><h3>Játéktípus</h3><p>Kooperatív társasjáték</p></div>
+<div class="info"><h3>Nehézség</h3><p>Nehéz</p></div>
+<div class="info"><h3>Játékforma</h3><p>Táblás játék figurákkal és dobókockával</p></div>
+</div>
+<h2>A játék célja</h2>
+<p>A játékosoknak túl kell élniük a veszélyes helyszíneket, fel kell deríteniük a fertőzés eredetét, és meg kell találniuk az ellenszert, amellyel legyőzhető az Alfa.</p>
+<h2>Fő játékelemek</h2>
+<div class="grid">
+<div class="card"><h3>Felfedezés</h3><p>Új helyiségek és területek bejárása.</p></div>
+<div class="card"><h3>Túlélés</h3><p>Élelem, víz, egészség és fáradtság kezelése.</p></div>
+<div class="card"><h3>Rejtvények</h3><p>Dokumentumokból és nyomokból kell következtetni.</p></div>
+<div class="card"><h3>Veszély</h3><p>Ellenfelek, zajok és zárt ajtók.</p></div>
+</div>
+</section>
+
+<!-- TÖRTÉNET -->
+<section id="story" class="tab">
+<h2>A történet</h2>
+<p>A világban egy ismeretlen fertőzés terjedt el. Az emberek különös változásokon mennek keresztül, és egyre veszélyesebbé válnak.</p>
+<p>A túlélőknek fel kell deríteniük, mi okozta a járványt, honnan indult, és hogyan lehet megállítani.</p>
+<h2>A történet fő céljai</h2>
+<ul>
+<li>A fertőzés eredetének felderítése.</li>
+<li>Fontos dokumentumok megtalálása.</li>
+<li>A különböző helyszínek felfedezése.</li>
+<li>Az ellenszer megszerzése.</li>
+<li>Az Alfa legyőzése.</li>
+</ul>
+<div class="card">
+<h3>Első küldetés: A néma város</h3>
+<p>Korábbi történetvázlatunk első küldetésének címe. A részletes küldetésleírás még bővíthető.</p>
+</div>
+<h2>Az Alfa</h2>
+<p>Az Alfa a történet különleges főellenfele.</p>
+<div class="warning">Az Alfa hagyományos fegyverekkel nem győzhető le. Kizárólag az ellenszerrel lehet legyőzni.</div>
+</section>
+
 <!-- KARAKTEREK -->
-<section id="characters" class="section active">
-<h2>Karakteradatbázis</h2>
-<p class="muted">Válaszd ki, melyik túlélőt szeretnéd megismerni!</p>
+<section id="characters" class="tab">
+<h2>Karakterek</h2>
+<p>Öt különböző szerep segíti a csapatot.</p>
+<div class="grid">
+<div class="card"><h3>Alex – Felderítő</h3><p>Feladata a környezet átvizsgálása, nyomok keresése és az útvonalak felderítése.</p><span class="tag">FELDERÍTÉS</span><p>Kezdőfelszerelés a korábbi terv szerint: térkép és zseblámpa.</p></div>
+<div class="card"><h3>Orvos</h3><p>A csapat egészségére figyel, és segít a gyógyításban.</p><span class="tag">GYÓGYÍTÁS</span><p>Elsősegélycsomag: 5 HP visszatöltése, 1 tárhely.</p></div>
+<div class="card"><h3>Szerelő</h3><p>Műszaki feladatokkal, gépekkel és berendezésekkel foglalkozik.</p><span class="tag">MŰSZAKI TUDÁS</span><p>Szerszámkészlet szerepel a tervezett felszerelésében.</p></div>
+<div class="card"><h3>Túlélő</h3><p>Alkalmazkodás, élelem és víz felkutatása.</p><span class="tag">TÚLÉLÉS</span><p>A pontos kezdőfelszerelése még kidolgozás alatt áll.</p></div>
+<div class="card"><h3>Cipelő</h3><p>A felszerelések és készletek szállításában segíti a csapatot.</p><span class="tag">SZÁLLÍTÁS</span><p>A pontos tárhelye és képessége még véglegesítendő.</p></div>
+</div>
+<div class="warning">A karakterek teljes HP-értékei, tulajdonságai, képességei és kezdőfelszerelései még nincsenek mind véglegesítve.</div>
+</section>
 
+<!-- TÁRGYAK -->
+<section id="items" class="tab">
+<h2>Tárgyrendszer</h2>
+<p>A tárgyrendszer realisztikus: kevés, de hasznos tárgy legyen a játékban.</p>
 <div class="subnav">
-<button class="active" onclick="openSub('characters','alex',this)">Alex</button>
-<button onclick="openSub('characters','doctor',this)">Orvos</button>
-<button onclick="openSub('characters','mechanic',this)">Szerelő</button>
-<button onclick="openSub('characters','survivor',this)">Túlélő</button>
-<button onclick="openSub('characters','carrier',this)">Cipelő</button>
+<button class="active" onclick="showSub('healing',this)">Gyógyítás</button>
+<button onclick="showSub('food',this)">Élelem és víz</button>
+<button onclick="showSub('tools',this)">Eszközök</button>
+<button onclick="showSub('missionitems',this)">Küldetéstárgyak</button>
+<button onclick="showSub('weapons',this)">Fegyverek</button>
 </div>
-
-<div id="alex" class="subsection active">
-<div class="card">
-<h2>Alex – Felderítő</h2>
-<p>A felderítő feladata a környezet átvizsgálása, az elrejtett nyomok megtalálása és az útvonalak felderítése.</p>
+<div id="healing" class="sub active">
 <div class="grid">
-<div class="info"><h3>Szerep</h3><p>Felderítés és nyomkeresés.</p></div>
-<div class="info"><h3>Képesség</h3><p>Javaslat: küldetésenként egyszer felfedhet egy rejtett nyomot.</p><span class="tag">JAVASOLT</span></div>
-<div class="info"><h3>Kezdőfelszerelés</h3><p>Térkép és zseblámpa.</p></div>
+<div class="card"><h3>Elsősegélycsomag</h3><p>5 HP-t állít vissza.</p><span class="tag">1 TÁRHELY</span><span class="tag">ELFOGADOTT</span></div>
+<div class="card"><h3>Kötszer</h3><p>Kisebb gyógyító tárgy.</p><span class="tag">JAVASLAT</span></div>
+<div class="card"><h3>Gyógyszer</h3><p>Különleges gyógyító felhasználás.</p><span class="tag">JAVASLAT</span></div>
 </div>
 </div>
-</div>
-
-<div id="doctor" class="subsection">
-<div class="card">
-<h2>Orvos</h2>
-<p>Az orvos a csapat egészségére figyel, és segít a sérült játékosok gyógyításában.</p>
+<div id="food" class="sub">
 <div class="grid">
-<div class="info"><h3>Szerep</h3><p>Gyógyítás és elsősegély.</p></div>
-<div class="info"><h3>Elsősegélycsomag</h3><p>5 HP-t állít vissza.</p><span class="tag">ELFOGADOTT SZABÁLY</span></div>
-<div class="info"><h3>Tárhely</h3><p>Az elsősegélycsomag 1 tárhelyet foglal.</p><span class="tag">ELFOGADOTT SZABÁLY</span></div>
+<div class="card"><h3>Víz</h3><p>Szomjúság csökkentése.</p></div>
+<div class="card"><h3>Konzerv</h3><p>Éhség csökkentése.</p></div>
+<div class="card"><h3>Élelmiszercsomag</h3><p>Élelmiszer-utánpótlás.</p></div>
 </div>
 </div>
-</div>
-
-<div id="mechanic" class="subsection">
-<div class="card">
-<h2>Szerelő</h2>
-<p>A szerelő ért a gépekhez, műszaki berendezésekhez és a meghibásodott szerkezetekhez.</p>
+<div id="tools" class="sub">
 <div class="grid">
-<div class="info"><h3>Szerep</h3><p>Műszaki feladatok és javítások.</p></div>
-<div class="info"><h3>Képesség</h3><p>A műszaki zárak és berendezések kezelésének szabályai kidolgozás alatt.</p></div>
-<div class="info"><h3>Felszerelés</h3><p>Szerszámkészlet – részletek kidolgozás alatt.</p></div>
+<div class="card"><h3>Zseblámpa</h3><p>Sötét helyiségek megvilágítása.</p></div>
+<div class="card"><h3>Szerszámkészlet</h3><p>Műszaki feladatokhoz.</p></div>
+<div class="card"><h3>Rádió</h3><p>Kommunikációhoz.</p></div>
+<div class="card"><h3>Térkép</h3><p>Tájékozódáshoz.</p></div>
 </div>
 </div>
-</div>
-
-<div id="survivor" class="subsection">
-<div class="card">
-<h2>Túlélő</h2>
-<p>A túlélő jól alkalmazkodik a veszélyes helyzetekhez, és segíti a csapatot az élelem és víz felkutatásában.</p>
+<div id="missionitems" class="sub">
 <div class="grid">
-<div class="info"><h3>Szerep</h3><p>Alkalmazkodás és túlélés.</p></div>
-<div class="info"><h3>Képesség</h3><p>Javaslat: küldetésenként egyszer újradobhat egy sikertelen ügyességpróbát.</p><span class="tag">JAVASOLT</span></div>
-<div class="info"><h3>Felszerelés</h3><p>Élelem és víz – pontos mennyiség kidolgozás alatt.</p></div>
+<div class="card"><h3>Kulcs</h3><p>A hozzá tartozó zár nyitására.</p></div>
+<div class="card"><h3>Belépőkártya</h3><p>Zárt területek elérésére.</p></div>
+<div class="card"><h3>Dokumentum</h3><p>Történeti információkat és nyomokat tartalmaz.</p></div>
+<div class="card"><h3>Ellenszer</h3><p>Az Alfa legyőzéséhez szükséges.</p></div>
 </div>
 </div>
+<div id="weapons" class="sub">
+<div class="card"><h3>Fegyverek</h3><p>A fegyverek külön tárgykategóriát alkotnak. A fegyvertípusok és harci értékek részletes kidolgozása még hátravan.</p></div>
+<div class="warning">A hagyományos fegyverek az Alfa ellen nem használhatók a legyőzésére.</div>
 </div>
+<h2>Tárhelyrendszer</h2>
+<p>Minden tárgynak saját tárhelyköltsége lesz. A pontos tárhelyméretek még véglegesítés alatt állnak.</p>
+</section>
 
-<div id="carrier" class="subsection">
-<div class="card">
-<h2>Cipelő</h2>
-<p>A cipelő feladata a csapat felszereléseinek és a megtalált tárgyaknak a szállítása.</p>
+<!-- JÁTÉKMENET -->
+<section id="gameplay" class="tab">
+<h2>Játékmenet</h2>
 <div class="grid">
-<div class="info"><h3>Szerep</h3><p>Felszerelések és készletek szállítása.</p></div>
-<div class="info"><h3>Képesség</h3><p>Javaslat: a többi karakterhez képest több tárgyat tud magával vinni.</p><span class="tag">JAVASOLT</span></div>
-<div class="info"><h3>Korlátozás</h3><p>A fáradtság és a pihenés szabályai rá is vonatkoznak.</p></div>
+<div class="card"><h3>Mozgás</h3><p>A játékosok figurákkal, mezőről mezőre haladnak a táblán.</p></div>
+<div class="card"><h3>Dobókockák</h3><p>A játékban dobókockákkal, többek között D20-szal történnek a próbák.</p></div>
+<div class="card"><h3>Fáradtság</h3><p>A megterhelő tevékenységek fáradtságot okoznak.</p></div>
+<div class="card"><h3>Zaj</h3><p>A hangos cselekvések felhívhatják az ellenfelek figyelmét.</p></div>
+<div class="card"><h3>Zárt ajtók</h3><p>Bizonyos ajtókhoz kulcs, kártya vagy sikeres próba szükséges.</p></div>
+<div class="card"><h3>Élelem és víz</h3><p>A játékosoknak figyelniük kell az éhségre és szomjúságra.</p></div>
+<div class="card"><h3>Pihenés</h3><p>Bizonyos helyzetekben a csapatnak meg kell állnia és pihennie kell.</p></div>
+<div class="card"><h3>Éjszakázás</h3><p>Az éjszaka során külön események történhetnek.</p></div>
 </div>
-</div>
-</div>
+<div class="warning">A pontos mozgási, fáradtsági, zaj- és éjszakai szabályok még további kidolgozást igényelnek.</div>
+</section>
 
-<div class="notice">A még nem véglegesített karakterértékek és képességek javaslatként szerepelnek.</div>
+<!-- ELLENFELEK -->
+<section id="enemies" class="tab">
+<h2>Ellenfelek</h2>
+<div class="grid">
+<div class="card"><h3>Futó</h3><p>Gyorsan mozgó ellenfél.</p></div>
+<div class="card"><h3>Brutál</h3><p>Erősebb, nehezebben legyőzhető ellenfél.</p></div>
+<div class="card"><h3>Vadász</h3><p>Különleges képességű ellenfél.</p></div>
+<div class="card"><h3>Őrszem</h3><p>Ritka, különleges ellenfél.</p></div>
+<div class="card"><h3>Mutáns</h3><p>Veszélyes, átalakult ellenfél.</p></div>
+<div class="card"><h3>Alfa</h3><p>Egyedi főellenfél, amelyet csak az ellenszerrel lehet legyőzni.</p></div>
+</div>
+</section>
+
+<!-- PÁLYÁK -->
+<section id="maps" class="tab">
+<h2>Pályák és küldetések</h2>
+<div class="card"><h3>1. A néma város</h3><p>Az első küldetés korábban használt címe. Részletes kidolgozás alatt.</p></div>
+<div class="card"><h3>3. pálya</h3><p>A korábbi tervben egy kard szerepel ezen a pályán. A Cipelő fáradtsága miatt a csapatnak éjszakai táborozásra kell készülnie.</p></div>
+<div class="card"><h3>4. pálya – Ravenwood Kórház</h3><p>Háromszintes kórház, dokumentumokkal, rejtvényekkel és különleges ellenfelekkel.</p></div>
+<div class="warning">A teljes pályasorrend és a még hiányzó pályák részletei később kerülnek be.</div>
 </section>
 
 <!-- KÓRHÁZ -->
-<section id="hospital" class="section">
+<section id="hospital" class="tab">
 <h2>Ravenwood Kórház</h2>
-<p class="muted">A játék negyedik pályája. A kórház háromszintes, az emeletek között a játékosok a lépcsőn közlekednek, mert a lift meghibásodott.</p>
-
-<div class="subnav">
-<button class="active" onclick="openSub('hospital','overview',this)">Áttekintés</button>
-<button onclick="openSub('hospital','rooms',this)">Helyiségek</button>
-<button onclick="openSub('hospital','puzzles',this)">Rejtvények</button>
-<button onclick="openSub('hospital','documents',this)">Dokumentumok</button>
-<button onclick="openSub('hospital','enemies',this)">Ellenfelek</button>
-</div>
-
-<div id="overview" class="subsection active">
-<div class="card">
-<h2>A kórház története</h2>
-<p>A Ravenwood Kórházban jelentkeztek az első különös esetek. A dolgozók eleinte nem tudták, mi okozza a betegeken megfigyelhető változásokat.</p>
-<p>A recepción található feljegyzésekből fokozatosan kiderül, hogy a kórházban valami nagyon nincs rendben.</p>
+<p>A játék negyedik pályája. Háromszintes épület, amelynek elfogadott alaprajzi koncepciója van.</p>
+<div class="warning">A lift nem működik. A játékosoknak a lépcsőt kell használniuk.</div>
+<h3>Földszint</h3>
 <div class="grid">
-<div class="info"><h3>Épület</h3><p>Három szint.</p></div>
-<div class="info"><h3>Közlekedés</h3><p>A lift nem működik. A lépcsőt kell használni.</p></div>
-<div class="info"><h3>Különleges cél</h3><p>Az ellenszer megtalálása.</p></div>
+<div class="card"><h3>Recepció</h3><p>Fontos dokumentumok. A dolgozók még nem tudják, mi a fertőzés.</p></div>
+<div class="card"><h3>Sürgősségi osztály</h3><p>A betegek első ellátásának helyszíne.</p></div>
+<div class="card"><h3>Gyógyszertár</h3><p>Zárt helyiség, külön rejtvénnyel.</p></div>
 </div>
-</div>
-</div>
-
-<div id="rooms" class="subsection">
-<div class="card">
-<h2>A kórház helyiségei</h2>
+<h3>Emelet</h3>
 <div class="grid">
-<div class="info"><h3>Recepció</h3><p>Az első dokumentumok és a kórház kezdeti eseményeiről szóló információk.</p></div>
-<div class="info"><h3>Sürgősségi osztály</h3><p>A betegek első ellátásának helyszíne.</p></div>
-<div class="info"><h3>Kórtermek</h3><p>A betegek szobái.</p></div>
-<div class="info"><h3>Gyógyszertár</h3><p>Zárt helyiség, külön rejtvénnyel.</p></div>
-<div class="info"><h3>Laboratórium</h3><p>Itt jelentették az első rendellenességet.</p></div>
-<div class="info"><h3>Műtő</h3><p>A kórház egyik veszélyes területe.</p></div>
-<div class="info"><h3>Irattár</h3><p>Fontos dokumentumok és az Őrszem.</p></div>
-<div class="info"><h3>Kutatórészleg</h3><p>A különös esetek vizsgálatának helyszíne.</p></div>
-<div class="info"><h3>Alagsor</h3><p>A Mutáns és a kutatórészleg veszélyes területe.</p></div>
-<div class="info"><h3>Ellenszertároló</h3><p>A történet egyik legfontosabb célpontja.</p></div>
+<div class="card"><h3>Kórtermek</h3><p>A betegek szobái.</p></div>
+<div class="card"><h3>Laboratórium</h3><p>Itt jelentették az első rendellenességet.</p></div>
+<div class="card"><h3>Műtő</h3><p>A kórház egyik veszélyes területe.</p></div>
+<div class="card"><h3>Irattár</h3><p>Itt található az Őrszem.</p></div>
 </div>
-</div>
-</div>
-
-<div id="puzzles" class="subsection">
-<div class="card">
-<h2>Rejtvények és kódok</h2>
+<h3>Alagsor</h3>
 <div class="grid">
-<div class="info">
-<h3>Főbejárat</h3>
-<p>Október 14-i események időrendi sorrendbe állítása.</p>
-<p><strong>Kód: DBCA</strong></p>
+<div class="card"><h3>Kutatórészleg</h3><p>A különös esetek vizsgálatának helyszíne.</p></div>
+<div class="card"><h3>Lezárt kutatószobák</h3><p>Rejtélyes, zárt területek.</p></div>
+<div class="card"><h3>Biztonsági ajtó</h3><p>A továbbjutás egyik akadálya.</p></div>
+<div class="card"><h3>Ellenszertároló</h3><p>A küldetés egyik legfontosabb célpontja.</p></div>
 </div>
-<div class="info">
-<h3>Gyógyszertár</h3>
-<p>A helyiség kódja.</p>
-<p><strong>Kód: 3787</strong></p>
-</div>
-<div class="info">
-<h3>Irattár</h3>
-<p>Az irattár zárjának kódja.</p>
-<p><strong>Kód: 3591</strong></p>
-</div>
-</div>
-<p class="muted">A további alagsori és kutatórészlegi kódok kidolgozás alatt állnak.</p>
-</div>
-</div>
-
-<div id="documents" class="subsection">
-<div class="card">
-<h2>Kórházi dokumentumok</h2>
-<p>A kórházban összesen 8 dokumentum található. Ezekből a játékosok fokozatosan rakhatják össze az eseményeket.</p>
-<div class="info">
-<h3>Recepciós feljegyzések</h3>
-<p>A dolgozók még nem tudják, mi okozza a fertőzést. A dokumentumok az első furcsa esetekről és a kórházi eseményekről szólnak.</p>
-</div>
-<div class="info">
-<h3>Október 14-i események</h3>
-<p>D – 18:00: A laboratórium jelenti az első rendellenességet.</p>
-<p>B – 19:00: Megjelenik az első beteg az alagsori kutatórészlegen.</p>
-<p>A további események a játékosok által megtalált feljegyzésekből ismerhetők meg.</p>
-</div>
-</div>
-</div>
-
-<div id="enemies" class="subsection">
-<div class="card">
-<h2>Az ellenfelek elhelyezkedése</h2>
-<p class="muted">A kórház rögzített forgatókönyvének ellenfelei.</p>
-<div class="grid">
-<div class="info"><h3>Recepció</h3><p>2 futó</p></div>
-<div class="info"><h3>Sürgősségi osztály</h3><p>2 futó és 1 brutál</p></div>
-<div class="info"><h3>Kórtermek</h3><p>2 futó és 1 vadász</p></div>
-<div class="info"><h3>Gyógyszertár</h3><p>1 futó</p></div>
-<div class="info"><h3>Laboratórium</h3><p>1 brutál és 1 vadász</p></div>
-<div class="info"><h3>Műtő</h3><p>2 futó</p></div>
-<div class="info"><h3>Irattár</h3><p>1 Őrszem</p></div>
-<div class="info"><h3>Alagsor</h3><p>1 Mutáns</p></div>
-</div>
-<div class="notice">
-Az Alfa különleges főellenfél. Hagyományos fegyverekkel nem győzhető le; kizárólag az ellenszerrel lehet legyőzni.
-</div>
-</div>
-</div>
-
+<h2>Rögzített kórházi ellenfelek</h2>
+<table>
+<tr><th>Helyiség</th><th>Ellenfelek</th></tr>
+<tr><td>Recepció</td><td>2 futó</td></tr>
+<tr><td>Sürgősségi</td><td>2 futó, 1 brutál</td></tr>
+<tr><td>Kórtermek</td><td>2 futó, 1 vadász</td></tr>
+<tr><td>Gyógyszertár</td><td>1 futó</td></tr>
+<tr><td>Laboratórium</td><td>1 brutál, 1 vadász</td></tr>
+<tr><td>Műtő</td><td>2 futó</td></tr>
+<tr><td>Irattár</td><td>1 Őrszem</td></tr>
+<tr><td>Alagsor</td><td>1 Mutáns</td></tr>
+</table>
+<h2>Dokumentumok</h2>
+<p>A kórházban összesen 8 dokumentum található. Ezekből a játékosok fokozatosan rakják össze az eseményeket.</p>
 </section>
+
+<!-- REJTVÉNYEK -->
+<section id="puzzles" class="tab">
+<h2>Rejtvények</h2>
+<p>A rejtvények nehezek, és több információ összekapcsolását igénylik.</p>
+<div class="grid">
+<div class="card"><h3>Főbejárat</h3><p>Október 14-i események időrendi sorrendbe állítása.</p><h3>DBCA</h3></div>
+<div class="card"><h3>Gyógyszertár</h3><p>A zár kódja.</p><h3>3787</h3></div>
+<div class="card"><h3>Irattár</h3><p>Az irattár kódja.</p><h3>3591</h3></div>
+</div>
+<h2>Főbejárati időrendi rejtvény</h2>
+<ul>
+<li>D – 18:00: A laboratórium jelenti az első rendellenességet.</li>
+<li>B – 19:00: Megjelenik az első beteg az alagsori kutatórészlegen.</li>
+</ul>
+<p>A másik két esemény és a teljes rejtvény szövege a korábbi tervezés szerint még külön dokumentumban pontosítható.</p>
+<div class="warning">Az alagsor két további kódja még kidolgozás alatt áll.</div>
+</section>
+
+<!-- ELLENSZER -->
+<section id="antidote" class="tab">
+<h2>Az ellenszer</h2>
+<p>Az ellenszer a játék egyik legfontosabb küldetéstárgya. Ez az egyetlen módja az Alfa legyőzésének.</p>
+<div class="grid">
+<div class="info"><h3>Mennyiség</h3><p>Egyetlen ellenszer létezik.</p></div>
+<div class="info"><h3>Elkészítési idő</h3><p>Egy játékóra.</p></div>
+<div class="info"><h3>Sikerpróba</h3><p>D20-as dobás szükséges.</p></div>
+<div class="info"><h3>Felhasználás</h3><p>Az Alfa legyőzése.</p></div>
+</div>
+<div class="warning">Sikertelen elkészítés esetén nincs Minigun. A Minigun nem része a játék felszereléseinek.</div>
+</section>
+
 </main>
 
-<footer>AZ UTOLSÓ NAPOK • TÚLÉLŐK ADATBÁZISA</footer>
+<footer>
+AZ UTOLSÓ NAPOK • TÚLÉLŐK ADATBÁZISA
+</footer>
 
 <script>
-function openMain(id,button){
- document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+function showTab(id,button){
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
  document.getElementById(id).classList.add('active');
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
  button.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
 }
-function openSub(section,id,button){
- const parent=document.getElementById(section);
- parent.querySelectorAll('.subsection').forEach(s=>s.classList.remove('active'));
+function showSub(id,button){
+ document.querySelectorAll('#items .sub').forEach(s=>s.classList.remove('active'));
  document.getElementById(id).classList.add('active');
- parent.querySelectorAll('.subnav button').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('#items .subnav button').forEach(b=>b.classList.remove('active'));
  button.classList.add('active');
 }
 </script>
